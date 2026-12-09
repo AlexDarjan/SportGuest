@@ -73,4 +73,6 @@ public class CentroDeportivo {
     private int duracionReserva;
     private double precioAbonar;
     
+    
+    
 }

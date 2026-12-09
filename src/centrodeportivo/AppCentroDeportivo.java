@@ -32,5 +32,7 @@ public class AppCentroDeportivo {
          c3.setPrecioHora(4);
          System.out.println(c3);
          
+         
+         
     }
 }
