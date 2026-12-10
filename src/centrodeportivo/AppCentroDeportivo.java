@@ -18,8 +18,7 @@ public class AppCentroDeportivo {
          c1.cambiarDisponibilidad(true);
          System.out.println(c1.mostrarInformacion());
          System.out.println("El precio por las horas estimadas es: "+c1.calcularPrecio(3));
-         
-         
+         System.out.println("");
          
          Instalacion c2 = new Instalacion();
          c2.setDisponible(true);

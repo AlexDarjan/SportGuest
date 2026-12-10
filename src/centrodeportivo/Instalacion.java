@@ -8,20 +8,47 @@ package centrodeportivo;
  *
  * @author usumaniana
  */
+public class Instalacion {
 
-public class Instalacion {  
     private static final double IVA = 0.21;
 
     public static int numeroInstalaciones = 0;
-    
+
     public static int getNumeroInstalaciones() {
         return numeroInstalaciones;
     }
-    
+
     private String instalaciones;
     private String tipo;
     private double precioHora;
     private boolean disponible;
+
+    public void setNuevoPrecioHora(double nuevoPrecio) {
+        if (nuevoPrecio < 0) {
+        } else {
+            precioHora = nuevoPrecio;
+        }
+    }
+
+    public Instalacion(String instalaciones, String tipo, double precioHora, boolean disponible) {
+        this.instalaciones = instalaciones;
+        this.tipo = tipo;
+        this.precioHora = precioHora;
+        this.disponible = disponible;
+    }
+
+    public Instalacion(String instalaciones, String tipo, double precioHora) {
+        this.instalaciones = instalaciones;
+        this.tipo = tipo;
+        this.precioHora = precioHora;
+    }
+
+    public Instalacion(Instalacion otra) {
+        this.instalaciones = otra.instalaciones;
+        this.tipo = otra.tipo;
+        this.precioHora = otra.precioHora;
+        this.disponible = otra.disponible;
+    }
 
     public String getInstalaciones() {
         return instalaciones;
@@ -62,7 +89,7 @@ public class Instalacion {
     public double calcularPrecio(int horas) {
 
         double precio = precioHora * horas;
-        return precio ;
+        return precio;
     }
 
     public boolean cambiarDisponibilidad(boolean disponible) {
@@ -71,11 +98,7 @@ public class Instalacion {
         } else {
             return true;
         }
-        
-        
-        
+
     }
-    
-    
-   
+
 }
