@@ -8,8 +8,16 @@ package centrodeportivo;
  *
  * @author usumaniana
  */
-public class Instalacion {
 
+public class Instalacion {  
+    private static final double IVA = 0.21;
+
+    public static int numeroInstalaciones = 0;
+    
+    public static int getNumeroInstalaciones() {
+        return numeroInstalaciones;
+    }
+    
     private String instalaciones;
     private String tipo;
     private double precioHora;
@@ -54,7 +62,7 @@ public class Instalacion {
     public double calcularPrecio(int horas) {
 
         double precio = precioHora * horas;
-        return precio;
+        return precio ;
     }
 
     public boolean cambiarDisponibilidad(boolean disponible) {
@@ -67,5 +75,7 @@ public class Instalacion {
         
         
     }
+    
+    
    
 }
