@@ -29,6 +29,9 @@ public class Instalacion {
             precioHora = nuevoPrecio;
         }
     }
+    public Instalacion(){
+        numeroInstalaciones++;
+    }
 
     public Instalacion(String instalaciones, String tipo, double precioHora, boolean disponible) {
         this.instalaciones = instalaciones;
