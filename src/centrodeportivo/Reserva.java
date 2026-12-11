@@ -6,6 +6,8 @@ package centrodeportivo;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class Reserva {
 
@@ -21,8 +23,6 @@ public class Reserva {
     private LocalTime horaInicio;
     //Duración en horas.
     private int duracion;
-    
-    
 
     //Implementa un constructor 
     public Reserva(String codigo, String nombreCliente, Instalacion instalacion, LocalDate fecha, LocalTime horaInicio, int duracion) {
@@ -81,8 +81,6 @@ public class Reserva {
     public void setDuracion(int duracion) {
         this.duracion = duracion;
     }
-    
-
 
     //devuelve el precio de la reserva
     public double calcularPrecio() {
@@ -90,13 +88,75 @@ public class Reserva {
     }
 
     public String mostrarInformacionRerserva() {
-        return "El codigo es: " + codigo + " El nombre del cliente es: " + nombreCliente + " La instalacion es: " + instalacion + " La fecha es: " + fecha + " La hora de inicio es: " + horaInicio + " La duracion es: " + duracion+"horas";
+        return "El codigo es: " + codigo + " El nombre del cliente es: " + nombreCliente + " La instalacion es: " + instalacion + " La fecha es: " + fecha + " La hora de inicio es: " + horaInicio + " La duracion es: " + duracion + "horas";
     }
-    public Reserva(){
-        
+
+    public Reserva() {
+
     }
-    public LocalTime getHoraFin(){
+
+    public LocalTime getHoraFin() {
         return horaInicio.plusHours(duracion);
     }
 
+    // FASE 6: buscar cliente
+    public boolean buscarCliente(String texto) {
+        return nombreCliente.toLowerCase(Locale.ROOT)
+                .contains(texto.toLowerCase(Locale.ROOT));
+    }
+
+    // FASE 6: nombre del cliente en mayúsculas
+    public String getNombreClienteMayusculas() {
+        return nombreCliente.toUpperCase(Locale.ROOT);
+    }
+
+    // FASE 6: generar descripción con StringBuilder
+    public String generarDescripcion() {
+
+        StringBuilder descripcion = new StringBuilder();
+
+        DateTimeFormatter formatoFecha
+                = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        DateTimeFormatter formatoHora
+                = DateTimeFormatter.ofPattern("HH:mm");
+
+        descripcion.append("RESERVA ")
+                .append(codigo)
+                .append("\n");
+
+        descripcion.append("Cliente: ")
+                .append(nombreCliente)
+                .append("\n");
+
+        descripcion.append("Instalación: ")
+                .append(instalacion.getinstalacion())
+                .append(" (")
+                .append(instalacion.getTipo())
+                .append(")")
+                .append("\n");
+
+        descripcion.append("Fecha: ")
+                .append(fecha.format(formatoFecha))
+                .append("\n");
+
+        descripcion.append("Horario: ")
+                .append(horaInicio.format(formatoHora))
+                .append(" - ")
+                .append(getHoraFin().format(formatoHora))
+                .append("\n");
+
+        descripcion.append("Precio: ")
+                .append(String.format(Locale.US, "%.2f",
+                        calcularPrecio()))
+                .append(" €");
+
+        return descripcion.toString();
+    }
+
+    // Mostrar información de la reserva
+    public void mostrarInformacion() {
+        System.out.println(generarDescripcion());
+    }
 }
+

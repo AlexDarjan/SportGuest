@@ -104,4 +104,15 @@ public class Instalacion {
 
     }
 
+    AbstractStringBuilder getinstalacion() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private static class AbstractStringBuilder {
+
+        public AbstractStringBuilder() {
+        }
+    }
+
+   
 }
